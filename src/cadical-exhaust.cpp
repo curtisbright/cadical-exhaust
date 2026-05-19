@@ -783,6 +783,8 @@ int App::main (int argc, char **argv) {
 
   int res = 0;
 
+  ExhaustiveSearch se(solver, order, only_neg, solfile, can_forget);
+
   if (incremental) {
     bool reporting = get ("report") > 1 || get ("verbose") > 0;
     if (!reporting)
@@ -908,8 +910,6 @@ int App::main (int argc, char **argv) {
       res = 0;
   } else {
     solver->section ("solving");
-
-    ExhaustiveSearch se(solver, order, only_neg, solfile, can_forget);
 
     max_var = solver->active ();
     //std::cout << "c Nof vars: " << max_var << std::endl;
